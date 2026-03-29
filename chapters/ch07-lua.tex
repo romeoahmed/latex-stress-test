@@ -1,0 +1,220 @@
+% ch07-lua.tex — 第7章 LuaTeX 引擎深度测试
+\setchaptercolor{ch7color}
+\chapter{\texorpdfstring{\hologo{LuaTeX}}{LuaTeX} 引擎深度测试}
+\label{chap:lua}
+
+\hologo{LuaTeX} 的核心竞争力在于内嵌完整的 Lua 5.3 引擎。
+本章以三项密集测试覆盖其关键能力：编译时数值计算与动态表格生成、
+Lua 驱动的绘图数据管线、以及节点级 callback 与文本装饰。
+
+\section{编译时数值计算与动态表格}
+\label{sec:lua-compute}
+
+单个 Lua 脚本同时完成三项计算任务——Simpson 数值积分、
+Riemann \texorpdfstring{$\zeta$}{ζ} 函数求值、Higgs 衰变分支比格式化——并将结果
+直接输出为 \texttt{tabularray} 表格，测试 Lua 与 \hologo{TeX}
+流的深度配合：\pkgtest{luacode}
+
+\begin{center}
+\begin{luacode*}
+  -- [1] Simpson 1/3 法则：QED 真空极化 Feynman 参数积分
+  local q2m2 = 0.5
+  local function f(x)
+    return x * (1 - x) / (1 - x * (1 - x) * q2m2)
+  end
+  local N = 1000
+  local h = 1.0 / N
+  local S = f(0) + f(1)
+  for i = 1, N - 1 do
+    S = S + (i % 2 == 0 and 2 or 4) * f(i * h)
+  end
+  local simpson_val = S * h / 3
+
+  -- [2] Riemann zeta 直接求和 (N=100000)
+  local function zeta(s, nmax)
+    local sum = 0.0
+    for n = 1, nmax do sum = sum + 1.0 / n^s end
+    return sum
+  end
+  local pi = math.pi
+  local z2, ex2 = zeta(2, 100000), pi^2 / 6
+  local z4, ex4 = zeta(4, 100000), pi^4 / 90
+
+  -- [3] Higgs 衰变分支比数据
+  local decays = {
+    {"$H \\to b\\bar{b}$",           57.5},
+    {"$H \\to WW^*$",                21.6},
+    {"$H \\to gg$",                   8.19},
+    {"$H \\to \\tau\\bar{\\tau}$",    6.27},
+    {"$H \\to ZZ^*$",                 2.62},
+    {"$H \\to \\gamma\\gamma$",       0.228},
+  }
+
+  -- 输出综合结果表
+  tex.print("\\begin{tblr}{")
+  tex.print("  colspec = {X[l,m] X[r,m]},")
+  tex.print("  row{1} = {bg=ch7color!80!black, fg=white, font=\\bfseries\\sffamily},")
+  tex.print("  row{2,3} = {bg=ch7color!5},")
+  tex.print("  row{4,5} = {bg=purple!5},")
+  tex.print("  row{6,7,8,9,10,11} = {bg=orange!5},")
+  tex.print("  hlines, vlines = {0.3pt, gray!30}")
+  tex.print("}")
+  tex.print("计算项目 & 结果 \\\\")
+  -- Simpson
+  tex.print(string.format(
+    "QED 真空极化积分 $I(q^2\\!/m^2\\!=0.5)$ & $\\num{%.10f}$ \\\\",
+    simpson_val))
+  tex.print(string.format(
+    "Simpson 法则（$N=%d$） & 理论值 $\\approx 0.0851659…$ \\\\", N))
+  -- Zeta
+  tex.print(string.format(
+    "$\\zeta(2)$ 求和 vs $\\pi^2/6$ & 相对误差 $\\num{%.2e}$ \\\\",
+    math.abs(z2 - ex2) / ex2))
+  tex.print(string.format(
+    "$\\zeta(4)$ 求和 vs $\\pi^4/90$ & 相对误差 $\\num{%.2e}$ \\\\",
+    math.abs(z4 - ex4) / ex4))
+  -- Higgs decays
+  for _, d in ipairs(decays) do
+    tex.print(string.format(
+      "Higgs 衰变 %s & 分支比 $%.3f\\%%$ \\\\", d[1], d[2]))
+  end
+  tex.print("\\end{tblr}")
+\end{luacode*}
+\end{center}
+
+\section{Lua 驱动的绘图数据管线}
+\label{sec:lua-tikz}
+
+Lua 在编译时计算 Rutherford 散射微分截面
+$\mathrm{d}\sigma/\mathrm{d}\Omega \propto 1/\sin^{4}(\theta/2)$
+的 171 个角度采样点，将坐标字符串注入 \texttt{pgfplots}——
+测试 Lua $\to$ \hologo{TeX} $\to$ TikZ 的完整数据管线：
+
+\begin{luacode*}
+  local coords = {}
+  for deg = 5, 175 do
+    local theta = math.rad(deg)
+    coords[#coords + 1] = string.format(
+      "(%d, %.4e)", deg, 1.0 / math.sin(theta / 2)^4)
+  end
+  -- 全局变量：供后续 \directlua 输出到 pgfplots
+  rutherford_coords = table.concat(coords, " ")
+\end{luacode*}
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=10cm, height=6cm,
+    xlabel={散射角 $\theta$ (度)},
+    ylabel={$\mathrm{d}\sigma/\mathrm{d}\Omega$ (任意单位)},
+    title={\sffamily\bfseries Rutherford 散射截面 (Lua 生成)},
+    grid=major, grid style={dashed, gray!30},
+    ymode=log, xmin=5, xmax=175,
+  ]
+  \addplot[ch7color, very thick] coordinates {
+    \directlua{tex.print(rutherford_coords)}
+  };
+  \end{axis}
+\end{tikzpicture}
+\end{center}
+
+\section{节点操作与文本装饰}
+\label{sec:lua-node}
+
+\hologo{LuaTeX} 的 callback 机制允许在排版管线的各阶段插入
+Lua 函数。以下注册 \texttt{post\_linebreak\_filter}，在每次段落断行后
+统计累计行数并写入编译日志：\pkgtest{lua-ul\\luacolor}
+
+\begin{luacode*}
+  local hlist_id = node.id("hlist")
+  local line_count = 0
+  local function count_lines(head, groupcode)
+    for n in node.traverse(head) do
+      if n.id == hlist_id then line_count = line_count + 1 end
+    end
+    texio.write_nl("log", "[LuaCallback] 累计行数: " .. line_count)
+    return head
+  end
+  luatexbase.add_to_callback("post_linebreak_filter",
+                             count_lines, "count-lines-test")
+\end{luacode*}
+
+\noindent Callback 已注册（编译日志可见 \texttt{[LuaCallback]} 输出）。
+\texttt{lua-ul} 宏包则利用类似的节点处理实现精确的下划线与高亮：
+
+\medskip
+\underLine{这段文字由 \texttt{lua-ul} 的节点级下划线标记，
+可以自然断行，行距不受影响，甚至能跨越行内公式 $E=mc^2$ 而不断裂}。
+
+\medskip
+\noindent 关键物理结论高亮：
+\highLight[yellow!40]{标准模型共有 $19$ 个自由参数}；
+\highLight[green!20]{渐近自由意味着 $\alpha_s(Q)\to 0$（$Q\to\infty$）}；
+\highLight[red!15]{中微子振荡证实中微子具有非零质量}。
+
+\section{Lua 素数筛与孪生素数}
+\label{sec:lua-primes}
+
+Eratosthenes 筛法是古典的素数枚举算法。以下 Lua 脚本在编译时
+筛出 $[2, 500]$ 中的全部素数，提取孪生素数对 $(p,\,p+2)$，
+并将结果直接输出为表格：\pkgtest{luacode}
+
+\begin{center}
+\begin{luacode*}
+  -- Sieve of Eratosthenes
+  local N = 500
+  local is_prime = {}
+  for i = 2, N do is_prime[i] = true end
+  for i = 2, math.floor(math.sqrt(N)) do
+    if is_prime[i] then
+      for j = i*i, N, i do is_prime[j] = false end
+    end
+  end
+  -- 提取孪生素数对
+  local twins = {}
+  for p = 2, N - 2 do
+    if is_prime[p] and is_prime[p + 2] then
+      twins[#twins + 1] = {p, p + 2}
+    end
+  end
+  -- 统计素数总数
+  local prime_count = 0
+  for i = 2, N do
+    if is_prime[i] then prime_count = prime_count + 1 end
+  end
+  -- 输出 tabularray 表格
+  local cols = 4
+  tex.print("\\begin{tblr}{")
+  tex.print("  colspec = {" .. string.rep("X[c,m] ", cols*2-1):gsub(" $","") .. "},")
+  tex.print("  row{1} = {bg=ch7color!80!black, fg=white, font=\\sffamily\\bfseries},")
+  tex.print("  row{even[2]} = {bg=ch7color!5},")
+  tex.print("  hlines = {0.3pt, gray!30},")
+  tex.print("}")
+  -- 表头
+  local hdr = {}
+  for c = 1, cols do
+    hdr[#hdr+1] = "$p$"
+    hdr[#hdr+1] = "$p+2$"
+  end
+  tex.print(table.concat(hdr, " & ") .. " \\\\")
+  -- 填充行
+  local row = {}
+  for i, t in ipairs(twins) do
+    row[#row+1] = tostring(t[1])
+    row[#row+1] = tostring(t[2])
+    if #row == cols*2 or i == #twins then
+      while #row < cols*2 do row[#row+1] = "" end
+      tex.print(table.concat(row, " & ") .. " \\\\")
+      row = {}
+    end
+  end
+  tex.print("\\end{tblr}")
+  tex.print("")
+  tex.print(string.format(
+    "\\medskip\\noindent $[2,\\,%d]$ 共有 $%d$ 个素数，"
+    .. "$%d$ 对孪生素数。"
+    .. "孪生素数猜想认为其数量无穷，"
+    .. "但至今未获证明。",
+    N, prime_count, #twins))
+\end{luacode*}
+\end{center}

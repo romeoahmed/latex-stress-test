@@ -1,0 +1,124 @@
+% ch03-pathintegral.tex — 第3章 路径积分与泛函方法
+\setchaptercolor{ch3color}
+\chapter{路径积分与泛函方法}
+\label{chap:pathintegral}
+
+\section{生成泛函}
+\label{sec:generating}
+
+量子场论的路径积分表述\cite{peskin1995qft,srednicki2007qft}：
+\begin{equation}\label{eq:partition}
+  Z[J] = \int \mathcal{D}\phi\;
+         \exp\!\ab\{
+           i\!\int\! \mathrm{d}^{4}x\,
+           \ab[\Lagr(\phi) + J(x)\,\phi(x)]
+         \}
+\end{equation}
+$n$ 点关联函数由泛函导数给出：
+\begin{equation}\label{eq:correlator}
+  \langle 0| T\{\phi(x_{1})\cdots\phi(x_{n})\}|0\rangle
+  = \frac{1}{Z[0]}\,
+    \left.\frac{\delta^{n} Z[J]}
+               {\delta J(x_{1})\cdots\delta J(x_{n})}
+    \right|_{J=0}
+\end{equation}
+
+\section{Wick 缩并}
+\label{sec:wick}
+
+自由标量场的四点函数 Wick 缩并：\pkgtest{simplewick}
+\begin{equation}\label{eq:wick}
+  \langle 0|T\{
+    \contraction{}{\phi}{(x_1)\phi(x_2)}{\phi}
+    \contraction[2ex]{\phi(x_1)}{\phi}{(x_2)\phi(x_3)}{\phi}
+    \phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4)
+  \}|0\rangle
+  = \Delta_{F}(x_1-x_3)\,\Delta_{F}(x_2-x_4) + \cdots
+\end{equation}
+其中 Feynman 传播子
+$\Delta_{F}(x-y) = \int\!\frac{\mathrm{d}^{4}p}{(2\pi)^{4}}\,
+\frac{i}{p^{2}-m^{2}+i\epsilon}\,e^{-ip\cdot(x-y)}$。
+
+\section{Dirac 伽马矩阵的显式表示}
+\label{sec:gamma}
+
+Dirac 表示下的 $4\times4$ 伽马矩阵（大矩阵排版测试）：
+\begin{equation}\label{eq:gamma-matrices}
+  \gamma^{0} =
+  \begin{pmatrix}
+    \mathbf{1} & 0 \\ 0 & -\mathbf{1}
+  \end{pmatrix},
+  \quad
+  \gamma^{i} =
+  \begin{pmatrix}
+    0 & \sigma^{i} \\ -\sigma^{i} & 0
+  \end{pmatrix},
+  \quad
+  \gamma^{5} =
+  \begin{pmatrix}
+    0 & \mathbf{1} \\ \mathbf{1} & 0
+  \end{pmatrix}
+\end{equation}
+其中 Pauli 矩阵为
+\begin{equation}\label{eq:pauli}
+  \sigma^{1}=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+  \sigma^{2}=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+  \sigma^{3}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\end{equation}
+
+\section{Gaussian 路径积分推导}
+\label{sec:gaussian}
+
+自由标量场路径积分的 Gauss 求值：\pkgtest{witharrows}
+% NOTE: {\small} 缩窄整体宽度以规避 overfull hbox（witharrows 已知限制）
+{\small
+\begin{DispWithArrows}[displaystyle, tikz=blue!60, xoffset=1mm]
+  Z_0[J]
+  &= \int\!\symcal{D}\phi\;
+     \exp\!\ab\{
+       -\tfrac{1}{2}\!\int\!\mathrm{d}^4x\;\phi(-\mdlgwhtsquare+m^2)\phi
+       + \!\int\!\mathrm{d}^4x\;J\phi
+     \}
+  \Arrow{配方：$\phi=\phi'+\Delta_F\!*\!J$} \\
+  &= \exp\!\ab\{\tfrac{1}{2}\!\!\int\!\mathrm{d}^4x\,\mathrm{d}^4y\;
+     J(x)\,\Delta_F(x\!-\!y)\,J(y)\}
+     \!\int\!\symcal{D}\phi'\;
+     e^{-\frac{1}{2}\langle\phi',(-\mdlgwhtsquare+m^2)\phi'\rangle}
+  \Arrow{Gaussian 积分} \\
+  &= \bigl[\det(-\mdlgwhtsquare+m^2)\bigr]^{-1/2}
+     \exp\!\ab\{\tfrac{1}{2}\langle J,\Delta_F J\rangle\}
+\end{DispWithArrows}
+}
+其中 $\langle f,g\rangle \equiv \int\!\mathrm{d}^4x\;f(x)\,g(x)$ 为泛函内积。
+
+\section{Faddeev--Popov 鬼场与规范固定}
+\label{sec:ghost}
+
+在路径积分量子化非 Abel 规范场时，必须消除规范冗余自由度。
+Faddeev--Popov 方法引入鬼场 $\bar{c}^a$, $c^a$——反对易 Grassmann
+标量（费米统计但自旋 $0$）——将规范固定后的生成泛函
+写为\cite{peskin1995qft}：\pkgtest{tikz-feynman}
+\begin{equation}\label{eq:ghost-Z}
+  Z = \int\!\mathcal{D}A\,\mathcal{D}\bar{c}\,\mathcal{D}c\;
+  \exp\!\ab\{iS_{\text{gauge}} + iS_{\text{GF}} + iS_{\text{ghost}}\}
+\end{equation}
+Lorentz 规范（$R_\xi$ 规范）下的规范固定项为
+\begin{equation}\label{eq:gauge-fixing}
+  S_{\text{GF}} = -\frac{1}{2\xi}\int\!\mathrm{d}^4x\,
+  \ab(\partial^\mu A_\mu^a)^2
+\end{equation}
+其中 $\xi=1$ 为 Feynman 规范，$\xi=0$ 为 Landau 规范。
+鬼场的作用量为
+\begin{equation}\label{eq:ghost-lagrangian}
+  S_{\text{ghost}} = \int\!\mathrm{d}^4x\;
+  \bar{c}^a\ab(-\partial^\mu D_\mu^{ab})c^b,
+  \qquad D_\mu^{ab} = \delta^{ab}\partial_\mu + g_s f^{abc}A_\mu^c
+\end{equation}
+鬼场传播子（Feynman 规范，动量空间）为
+$\langle c^a(k)\,\bar{c}^b(-k)\rangle = i\delta^{ab}/k^2$：
+
+\begin{center}
+\feynmandiagram [horizontal=a to b] {
+  a [particle=$c^a$] -- [ghost, momentum=$k$] b [particle=$\bar{c}^b$],
+};
+\end{center}

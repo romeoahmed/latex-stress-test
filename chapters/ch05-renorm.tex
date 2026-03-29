@@ -1,0 +1,140 @@
+% ch05-renorm.tex — 第5章 重整化与跑动耦合常数
+\setchaptercolor{ch5color}
+\chapter{重整化与跑动耦合常数}
+\label{chap:renorm}
+
+\section{紫外发散的消除}
+\label{sec:uv}
+
+单圈电子自能的发散部分%
+\cite{thooft1971renormalization}：\pkgtest{cancel\\slashed}
+\begin{equation}\label{eq:divergence}
+  \Sigma(p) = -\frac{e^{2}}{16\pi^{2}}
+  \ab[
+    \frac{2}{\epsilon} - \gamma_{E} + \ln(4\pi)
+    + \text{finite terms}
+  ]
+  \ab(\slashed{p} - 4m)
+\end{equation}
+重整化条件消去 $\cancel{1/\epsilon}$ 极点后，可提取有限的物理量。
+
+\section{QCD \texorpdfstring{$\beta$}{β} 函数与渐近自由}
+\label{sec:beta}
+
+QCD 的单圈 $\beta$ 函数\cite{pdg2024review}：
+\begin{equation}\label{eq:beta}
+  \beta(g_{s}) = -\frac{g_{s}^{3}}{16\pi^{2}}
+  \ab(\frac{11}{3}C_{A} - \frac{4}{3}T_{F}\,n_{f})
+\end{equation}
+对标准模型 ($C_{A}=3$, $T_{F}=1/2$, $n_{f}=6$)，$\beta_{0}=7>0$，
+即 $\alpha_{s}$ 在紫外端趋于零——渐近自由。
+
+\section{Callan--Symanzik 方程}
+\label{sec:callan-symanzik}
+
+重整化群方程%
+\cite{peskin1995qft}：\pkgtest{derivative}
+\begin{equation}\label{eq:callan-symanzik}
+  \ab[\mu\pdv{}{\mu} + \beta(g)\pdv{}{g} + n\gamma(g)]
+  G^{(n)}(x_1,\ldots,x_n;\,g,\mu) = 0
+\end{equation}
+其中反常量纲 $\gamma(g) = \frac{1}{2}\mu\odv{\ln Z}{\mu}\big|_{g_0}$。
+$\phi^4$ 理论四点顶点函数的泛函导数：
+\begin{equation}\label{eq:vertex-func}
+  \Gamma^{(4)}(p_i) = \fdv[4]{\Gamma[\phi_c]}{\phi_c}\bigg|_{\phi_c=0}
+  = -i\lambda + \symcal{O}(\lambda^2)
+\end{equation}
+运动方程由经典作用量的泛函导数给出：
+$\fdv{S[\phi]}{\phi(x)} = -(\mdlgwhtsquare+m^2)\phi(x) + J(x)$。
+
+\section{维度正规化与 Feynman 参数化}
+\label{sec:dimreg}
+
+单圈计算的核心工具是维度正规化——将时空维度从 $4$ 解析延拓至
+$d=4-2\epsilon$\cite{peskin1995qft}。$d$ 维标量积分的标准结果为：\pkgtest{mathtools}
+\begin{equation}\label{eq:dimreg}
+  \smashoperator{\int} \frac{\mathrm{d}^d k}{(2\pi)^d}\;
+  \frac{1}{(k^2 - \Delta)^n}
+  = \frac{i\,(-1)^n}{(4\pi)^{d/2}}\,
+    \frac{\Gamma\!\ab(n-\tfrac{d}{2})}{\Gamma(n)}
+    \ab(\frac{1}{\Delta})^{\!n-d/2}
+\end{equation}
+当 $n=2$, $d=4-2\epsilon$ 时，$\Gamma(\epsilon)=1/\epsilon-\gamma_E+\symcal{O}(\epsilon)$
+给出极点 $1/\epsilon$，对应紫外发散。
+
+多传播子的情形通过 Feynman 参数化化为上式的标准形式：
+\begin{equation}\label{eq:feynman-param}
+  \frac{1}{A_1^{a_1}\cdots A_n^{a_n}}
+  = \frac{\Gamma(a_1+\cdots+a_n)}{\Gamma(a_1)\cdots\Gamma(a_n)}
+    \int_0^1\!\prod_{i=1}^{n}\mathrm{d}x_i\;
+    \delta\!\ab(1-\textstyle\sum x_i)\,
+    \frac{x_1^{a_1-1}\cdots x_n^{a_n-1}}
+         {\ab[\sum x_i A_i]^{a_1+\cdots+a_n}}
+\end{equation}
+对单圈自能（$n=2$, $a_1=a_2=1$），\cref{eq:feynman-param} 简化为
+\begin{equation}\label{eq:feynman-param-2}
+  \frac{1}{AB} = \int_0^1\!\mathrm{d}x\;
+  \frac{1}{\ab[xA+(1-x)B]^2}
+\end{equation}
+配合\cref{eq:dimreg} 即可系统提取\cref{eq:divergence} 中的极点结构。
+
+\section{跑动耦合常数}
+\label{sec:running}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm, height=7cm,
+    xlabel={能量标度 $Q$ (GeV)},
+    ylabel={耦合常数 $\alpha_{i}^{-1}(Q)$},
+    xmode=log,
+    xmin=1, xmax=1e17,
+    ymin=0, ymax=70,
+    grid=major, grid style={dashed, gray!30},
+    legend pos=north east,
+    title={\sffamily\bfseries 标准模型耦合常数跑动（单圈）},
+    legend style={font=\small},
+  ]
+  \addplot[blue, thick, domain=91.2:1e17, samples=100]
+    {59.0 - 41/(10*2*pi) * ln(x/91.2)};
+  \addlegendentry{$\alpha_1^{-1}$ — $U(1)_Y$}
+  \addplot[red, thick, domain=91.2:1e17, samples=100]
+    {29.6 + 19/(6*2*pi) * ln(x/91.2)};
+  \addlegendentry{$\alpha_2^{-1}$ — $SU(2)_L$}
+  \addplot[teal, thick, domain=1:1e17, samples=100]
+    {8.5 + 7/(2*pi) * ln(x/91.2)};
+  \addlegendentry{$\alpha_3^{-1}$ — $SU(3)_C$}
+  \end{axis}
+\end{tikzpicture}
+\caption{标准模型三种规范耦合常数的单圈跑动（大统一暗示）}
+\label{fig:running}
+\end{figure}\pkgtest{pgfplots}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm, height=7cm,
+    xlabel={动量转移 $Q$ (GeV)},
+    ylabel={$\alpha_s(Q)$},
+    xmode=log,
+    xmin=1, xmax=1000,
+    ymin=0, ymax=0.5,
+    grid=major, grid style={dashed, gray!30},
+    title={\sffamily\bfseries QCD 跑动耦合常数 $\alpha_s(Q)$},
+  ]
+  \addplot[ch5color, very thick, domain=1:1000, samples=200]
+    {0.1179 / (1 + 0.1179*7/(2*3.14159)*ln(x/91.1876))};
+  \addlegendentry{$\alpha_s(Q)$ 单圈}
+  \addplot[only marks, mark=*, mark size=2pt, red] coordinates {
+    (1.78, 0.330) (2.8, 0.260) (5.0, 0.215)
+    (10.0, 0.178) (22.0, 0.150) (44.0, 0.135)
+    (91.2, 0.118) (189, 0.109) (500, 0.095)
+  };
+  \addlegendentry{实验数据 (PDG)}
+  \end{axis}
+\end{tikzpicture}
+\caption{QCD 跑动耦合常数 $\alpha_s(Q)$：理论曲线与实验数据}
+\label{fig:alphas}
+\end{figure}

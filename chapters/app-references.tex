@@ -1,0 +1,79 @@
+% app-references.tex — 附录A 交叉引用与参考文献系统
+\setchaptercolor{appcolor}
+\chapter{交叉引用与参考文献系统}
+\label{chap:references}
+
+\section{智能交叉引用}
+\label{sec:cleveref}
+
+\texttt{cleveref} 智能引用全覆盖测试：\pkgtest{cleveref}
+\begin{itemize}[nosep]
+  \item 公式：\cref{eq:dirac} 为 Dirac 方程，
+    \cref{eq:gauge,eq:fermion,eq:higgs,eq:yukawa} 覆盖标准模型四大组分，
+    \cref{eq:ckm,eq:wolfenstein} 展示 CKM 矩阵，
+    \cref{eq:pmns} 展示 PMNS 矩阵，
+    \cref{eq:higgs-thermal} 为有限温有效势，
+    \cref{eq:callan-symanzik} 为 Callan--Symanzik 方程，
+    \cref{eq:dimreg,eq:feynman-param} 为维度正规化核心公式。
+  \item 公式范围：\crefrange{eq:gauge}{eq:Gmunu} 覆盖规范场动力学全部方程。
+  \item 图表：\Cref{fig:qed,fig:qcd} 展示基本 Feynman 图，
+    \cref{fig:ggh} 为胶子融合，\cref{fig:penguin} 为企鹅图，
+    \cref{fig:box} 为 box 图，\cref{fig:drell-yan} 为 Drell--Yan 过程，
+    \cref{fig:mexican-hat} 为 3D 势能，
+    \cref{fig:z-lineshape} 为 $Z$ 共振线形，
+    \cref{fig:st-ellipse} 为 $S$--$T$ 置信椭圆，
+    \cref{fig:higgs-br} 为 Higgs 分支比柱图，
+    \cref{fig:polar-xsec} 为极坐标截面。
+  \item 表格：\Cref{tab:quarks} 列出夸克参数，
+    \cref{tab:leptons} 列出轻子参数，
+    \cref{tab:gauge-bosons} 列出规范玻色子，
+    \cref{tab:higgs-params} 汇总 Higgs 与关键常数，
+    \cref{tab:noether} 为对称性--守恒量对应。
+  \item 章节：\Cref{chap:symmetry} 阐述对称性，
+    \cref{chap:lagrangian} 构建拉格朗日量，
+    \cref{chap:pathintegral} 建立路径积分，
+    \cref{chap:feynman} 绘制 Feynman 图，
+    \cref{chap:renorm} 讨论重整化，
+    \cref{chap:pheno} 汇总粒子参数，
+    \cref{chap:lua} 测试 Lua 引擎，
+    \cref{chap:fonts} 验证字体排版。
+  \item 定理环境：\cref{def:sm-lagrangian}、\cref{thm:sm-group}、\cref{rmk:gut}、
+    \cref{def:noether}、\cref{thm:anomaly-cancel}、\cref{rmk:pmns-vs-ckm}、
+    \cref{def:oblique-params}。
+\end{itemize}
+
+\section{参考文献引擎测试}
+\label{sec:biblatex}
+
+文献类型覆盖测试（\texttt{biber} 后端）：\pkgtest{biblatex}
+\begin{enumerate}[nosep]
+  \item 经典教材：\cite{peskin1995qft,weinberg1995qft,srednicki2007qft,knuth1984texbook}
+  \item 里程碑论文：\cite{higgs1964broken,thooft1971renormalization}
+  \item 实验发现：\cite{atlas2012higgs}
+  \item 数据汇编：\cite{pdg2024review}
+  \item 中文文献：\cite{zeng2014qft}
+  \item 技术手册：\cite{luatex2024manual}
+  \item 在线预印本：\cite{arxiv2023anomalous}
+  \item 会议论文：\cite{ellis2022sm}
+\end{enumerate}
+多重引用：\cite{peskin1995qft,weinberg1995qft,higgs1964broken,atlas2012higgs}。
+脚注引用\footcite{srednicki2007qft}。
+
+\section{\hologo{TeX} 引擎标志排版}
+\label{sec:hologo}
+
+\texttt{hologo} 宏包提供 \hologo{TeX} 生态各引擎与格式的规范标志排版：\pkgtest{hologo}
+\begin{center}
+\begin{tblr}{
+  colspec = {X[c,m] X[c,m] X[c,m] X[c,m]},
+  hlines = {0.4pt, gray!40},
+  vlines = {0.3pt, gray!30},
+  row{odd} = {bg=appcolor!5},
+}
+  \hologo{TeX} & \hologo{LaTeX} & \hologo{LaTeX2e} & \hologo{LaTeX3} \\
+  \hologo{pdfTeX} & \hologo{pdfLaTeX} & \hologo{LuaTeX} & \hologo{LuaLaTeX} \\
+  \hologo{XeTeX} & \hologo{XeLaTeX} & \hologo{eTeX} & \hologo{ConTeXt} \\
+  \hologo{BibTeX} & \hologo{METAFONT} & \hologo{METAPOST} & \hologo{AmSTeX} \\
+\end{tblr}
+\end{center}
+本文档由 \hologo{LuaLaTeX} 编译，参考文献经 biber 后端处理。

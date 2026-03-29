@@ -1,0 +1,294 @@
+% ch06-pheno.tex — 第6章 粒子唯象与精密测量
+\setchaptercolor{ch6color}
+\chapter{粒子唯象与精密测量}
+\label{chap:pheno}
+
+本章按标准模型的内在结构——物质场（夸克与轻子）、规范场（力的媒介子）、
+标量场（Higgs）——分层汇总全部基本粒子的实验参数%
+\cite{pdg2024review}，
+并附基本物理常数表，全面测试 \texttt{tabularray} + \texttt{siunitx}
+的复杂表格排版能力。\pkgtest{tabularray\\siunitx}
+
+\section{夸克扇区}
+\label{sec:quark-table}
+
+夸克按三代排列，每代含一个电荷 $+2/3$ 的上型夸克与一个 $-1/3$ 的下型夸克，
+均携带 $SU(3)_C$ 基本表示 $\mathbf{3}$ 的色荷。
+质量值均为 $\overline{\text{MS}}$ 方案下的跑动质量（轻夸克取 $\mu=2\,\text{GeV}$）：
+
+\begin{table}[htbp]
+\centering
+\caption{标准模型夸克参数（PDG 2024\cite{pdg2024review}）}
+\label{tab:quarks}
+\begin{tblr}{
+  width = \textwidth,
+  colspec = {Q[c,m,wd=3.5em] Q[c,m,wd=3.5em] X[l,m] X[r,m] Q[c,m,wd=4em] Q[c,m,wd=3.5em]},
+  rowsep = 2pt,
+  row{1} = {bg=red!70!black, fg=white, font=\sffamily\bfseries, rowsep=4pt},
+  cell{2}{1} = {r=2}{c, font=\sffamily\bfseries},
+  cell{4}{1} = {r=2}{c, font=\sffamily\bfseries},
+  cell{6}{1} = {r=2}{c, font=\sffamily\bfseries},
+  row{2,4,6} = {bg=red!6},
+  row{3,5,7} = {bg=orange!6},
+  hline{1}   = {0.08em, red!70!black},
+  hline{2}   = {0.05em, red!50!black},
+  hline{4,6} = {2-6}{0.03em, gray!40},
+  hline{8}   = {0.08em, red!70!black},
+}
+  世代 & 类型 & 粒子 & {质量} & {电荷 ($e$)} & $I_3$ \\
+  I
+    & 上型 & $u$ — 上夸克    & $\qty{2.16(7)}{MeV}$    & $+2/3$ & $+1/2$ \\
+    & 下型 & $d$ — 下夸克    & $\qty{4.7(1)}{MeV}$     & $-1/3$ & $-1/2$ \\
+  II
+    & 上型 & $c$ — 粲夸克    & $\qty{1.27(2)}{GeV}$    & $+2/3$ & $+1/2$ \\
+    & 下型 & $s$ — 奇夸克    & $\qty{93.5(8)}{MeV}$    & $-1/3$ & $-1/2$ \\
+  III
+    & 上型 & $t$ — 顶夸克    & $\qty{172.57(29)}{GeV}$ & $+2/3$ & $+1/2$ \\
+    & 下型 & $b$ — 底夸克    & $\qty{4.18(3)}{GeV}$    & $-1/3$ & $-1/2$ \\
+\end{tblr}
+\end{table}
+
+\section{轻子扇区}
+\label{sec:lepton-table}
+
+轻子不参与强相互作用（色单态 $\mathbf{1}$），每代包含一个带电轻子与
+一个中微子。中微子质量仅有上限约束，其具体质量谱由振荡实验间接限定：
+
+\begin{table}[htbp]
+\centering
+\caption{标准模型轻子参数（PDG 2024\cite{pdg2024review}）}
+\label{tab:leptons}
+\begin{tblr}{
+  width = \textwidth,
+  colspec = {Q[c,m,wd=3.5em] Q[c,m,wd=3.5em] X[l,m] X[r,m] Q[c,m,wd=4em] Q[c,m,wd=3.5em]},
+  rowsep = 2pt,
+  row{1} = {bg=blue!70!black, fg=white, font=\sffamily\bfseries, rowsep=4pt},
+  cell{2}{1} = {r=2}{c, font=\sffamily\bfseries},
+  cell{4}{1} = {r=2}{c, font=\sffamily\bfseries},
+  cell{6}{1} = {r=2}{c, font=\sffamily\bfseries},
+  row{2,4,6} = {bg=blue!6},
+  row{3,5,7} = {bg=cyan!6},
+  hline{1}   = {0.08em, blue!70!black},
+  hline{2}   = {0.05em, blue!50!black},
+  hline{4,6} = {2-6}{0.03em, gray!40},
+  hline{8}   = {0.08em, blue!70!black},
+}
+  世代 & 类型 & 粒子 & {质量} & {电荷 ($e$)} & $L$ \\
+  I
+    & 带电 & $e$ — 电子           & $\qty{0.51100}{MeV}$  & $-1$ & $+1$ \\
+    & 中微子 & $\nu_e$ — 电子中微子 & $< \qty{0.8}{eV}$   & $0$  & $+1$ \\
+  II
+    & 带电 & $\mu$ — 缪子         & $\qty{105.658}{MeV}$  & $-1$ & $+1$ \\
+    & 中微子 & $\nu_\mu$ — 缪中微子 & $< \qty{0.17}{MeV}$ & $0$  & $+1$ \\
+  III
+    & 带电 & $\tau$ — 陶子         & $\qty{1776.86}{MeV}$  & $-1$ & $+1$ \\
+    & 中微子 & $\nu_\tau$ — 陶中微子 & $< \qty{18.2}{MeV}$ & $0$  & $+1$ \\
+\end{tblr}
+\end{table}
+
+\section{规范玻色子}
+\label{sec:gauge-boson-table}
+
+四种规范玻色子分别传递标准模型的三种基本相互作用。
+胶子与光子无质量，$W^\pm$ 和 $Z^0$ 通过 Higgs 机制获得质量：
+
+\begin{table}[htbp]
+\centering
+\caption{标准模型规范玻色子参数（PDG 2024\cite{pdg2024review}）}
+\label{tab:gauge-bosons}
+\begin{tblr}{
+  width = \textwidth,
+  colspec = {X[l,m] Q[c,m] X[r,m] Q[c,m] Q[c,m] X[c,m]},
+  rowsep = 2pt,
+  row{1} = {bg=teal!80!black, fg=white, font=\sffamily\bfseries, rowsep=4pt},
+  row{2}   = {bg=yellow!8},
+  row{3,4} = {bg=green!6},
+  row{5}   = {bg=red!6},
+  hline{1} = {0.08em, teal!80!black},
+  hline{2} = {0.05em, teal!60!black},
+  hline{6} = {0.08em, teal!80!black},
+}
+  粒子 & 符号 & {质量} & 自旋 & {电荷 ($e$)} & 规范群 \\
+  光子     & $\gamma$  & $0$ (严格)          & $1$ & $0$    & $U(1)_{\text{em}}$ \\
+  W 玻色子 & $W^\pm$   & $\qty{80.3692}{GeV}$& $1$ & $\pm1$ & $SU(2)_L$ \\
+  Z 玻色子 & $Z^0$     & $\qty{91.1876}{GeV}$& $1$ & $0$    & $SU(2)_L\!\times\!U(1)_Y$ \\
+  胶子     & $g$       & $0$ (理论)          & $1$ & $0$    & $SU(3)_C$（$\times 8$） \\
+\end{tblr}
+\end{table}
+
+\section{\texorpdfstring{$Z$}{Z} 玻色子共振线形}
+\label{sec:breit-wigner}
+
+$e^+e^-\to\text{hadrons}$ 截面在 $Z$ 玻色子质量处呈现 Breit--Wigner
+共振峰——LEP 对撞机最经典的测量之一：\pkgtest{pgfplots}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm, height=7cm,
+    xlabel={质心能量 $\sqrt{s}$ (GeV)},
+    ylabel={截面 $\sigma_{\text{had}}$ (nb)},
+    xmin=84, xmax=100,
+    ymin=0, ymax=45,
+    grid=major, grid style={dashed, gray!30},
+    title={\sffamily\bfseries $e^+e^-\!\to\!\text{hadrons}$：$Z$ 玻色子共振},
+    legend style={font=\small},
+  ]
+  % Breit-Wigner (running width): σ = σ₀ M²Γ² / [(s-M²)² + s²Γ²/M²]
+  % σ₀ = 41.48 nb, M_Z = 91.1876 GeV, Γ_Z = 2.4955 GeV
+  \addplot[ch6color, very thick, domain=84:100, samples=300, smooth]
+    {41.48 * 91.1876^2 * 2.4955^2 /
+     ((x^2 - 91.1876^2)^2 + x^4 * 2.4955^2 / 91.1876^2)};
+  \addlegendentry{Breit--Wigner（含跑动宽度）}
+  \addplot[only marks, mark=*, mark size=2pt, red] coordinates {
+    (88.38, 5.8) (89.38, 10.8) (90.23, 22.7)
+    (91.23, 41.4) (91.97, 28.6) (92.97, 12.9) (93.72, 7.4)
+  };
+  \addlegendentry{LEP 实验数据}
+  \end{axis}
+\end{tikzpicture}
+\caption{$Z$ 玻色子共振线形：Breit--Wigner 理论曲线与 LEP 实验数据
+  （$M_Z=\qty{91.1876}{GeV}$，$\Gamma_Z=\qty{2.4955}{GeV}$，
+  $\sigma_0^{\text{had}}=\qty{41.48}{nb}$）}
+\label{fig:z-lineshape}
+\end{figure}
+
+\section{标量玻色子与关键物理常数}
+\label{sec:higgs-constants}
+
+Higgs 玻色子是标准模型中唯一的基本标量粒子，其发现\cite{atlas2012higgs}
+验证了自发对称破缺机制：
+
+\begin{table}[htbp]
+\centering
+\caption{Higgs 玻色子与标准模型关键参数（PDG 2024\cite{pdg2024review}）}
+\label{tab:higgs-params}
+\begin{tblr}{
+  width = 0.88\textwidth,
+  colspec = {X[l,m] X[c,m] X[r,m]},
+  rowsep = 2pt,
+  row{1} = {bg=purple!70!black, fg=white, font=\sffamily\bfseries, rowsep=4pt},
+  row{even[2]} = {bg=purple!5},
+  hline{1} = {0.08em, purple!70!black},
+  hline{2} = {0.05em, purple!50!black},
+  hline{9} = {0.08em, purple!70!black},
+}
+  物理量 & 符号 & 实验值 \\
+  Higgs 质量     & $m_H$         & $\qty{125.25(17)}{GeV}$ \\
+  Higgs 真空期望值 & $v$         & $\approx\qty{246}{GeV}$ \\
+  Fermi 常数     & $G_F$         & $\qty{1.1663788(6)e-5}{GeV^{-2}}$ \\
+  精细结构常数   & $\alpha^{-1}(0)$ & $137.035\,999\,177(21)$ \\
+  Weinberg 角    & $\sin^2\theta_W^{\overline{\text{MS}}}$ & $0.23122(4)$ \\
+  强耦合常数     & $\alpha_s(M_Z)$  & $0.1180(9)$ \\
+  CKM 矩阵 Wolfenstein $\lambda$ & $\lambda$ & $0.22500(67)$ \\
+\end{tblr}
+\end{table}
+
+\section{电弱精密参数（Peskin--Takeuchi）}
+\label{sec:oblique}
+
+新物理对电弱规范玻色子真空极化的修正可以用三个“斜角参数”
+参数化\cite{peskin1995qft}：
+
+\begin{definition}{斜角参数 $S$, $T$, $U$}{oblique-params}
+$S$ 参数度量新物理对 $SU(2)_L$ 保留的真空极化修正，
+$T$ 参数度量对 $SU(2)_L$ custodial 对称性的破坏，
+$U$ 参数度量 $W$ 与 $Z$ 自能数据之间的差异。
+标准模型预言 $S=T=U=0$。
+实验拟合（PDG 2024\cite{pdg2024review}）：
+\[
+  S = -0.01 \pm 0.10,\quad
+  T = 0.03 \pm 0.12,\quad
+  U = 0.02 \pm 0.11
+\]
+与标准模型高度一致，严格约束了新物理的参数空间。
+\end{definition}
+
+在 $S$--$T$ 平面上，\num{68}\% 与 \num{95}\% 置信等高椭圆缩窄在原点附近：
+\pkgtest{pgfplots (fillbetween)}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=10cm, height=8cm,
+    xlabel={$S$}, ylabel={$T$},
+    xmin=-0.4, xmax=0.4,
+    ymin=-0.4, ymax=0.4,
+    grid=major, grid style={dashed, gray!20},
+    title={\sffamily\bfseries 电弱精密参数 $S$--$T$ 置信区间},
+    axis equal,
+    legend style={font=\small, at={(0.98,0.98)}, anchor=north east},
+  ]
+  % 95% CL 椭圆 (≈ 2.45σ; a=σ_S·2.45=0.245, b=σ_T·2.45=0.294)
+  \addplot[name path=outer, ch6color!40, thick, domain=0:360, samples=200]
+    ({-0.01 + 0.245*cos(x)*0.92 - 0.294*sin(x)*0.39},
+     {0.03  + 0.245*cos(x)*0.39 + 0.294*sin(x)*0.92});
+  \addlegendentry{95\% CL}
+  % 68% CL 椭圆 (≈ 1.0σ)
+  \addplot[name path=inner, ch6color, very thick, domain=0:360, samples=200]
+    ({-0.01 + 0.10*cos(x)*0.92 - 0.12*sin(x)*0.39},
+     {0.03  + 0.10*cos(x)*0.39 + 0.12*sin(x)*0.92});
+  \addlegendentry{68\% CL}
+  % SM 预言点
+  \addplot[only marks, mark=+, mark size=5pt, very thick, red]
+    coordinates {(0, 0)};
+  \addlegendentry{SM 预言}
+  % 最佳拟合点
+  \addplot[only marks, mark=*, mark size=3pt, ch6color!80!black]
+    coordinates {(-0.01, 0.03)};
+  \addlegendentry{实验最佳拟合}
+  \end{axis}
+\end{tikzpicture}
+\caption{$S$--$T$ 平面电弱精密拟合：68\% 与 95\% CL 椭圆，
+  SM 预言点 $(0,0)$ 均在 $1\sigma$ 范围内}
+\label{fig:st-ellipse}
+\end{figure}
+
+\section{Higgs 的衰变分支比}
+\label{sec:higgs-br}
+
+$m_H=\qty{125.25}{GeV}$ 的标准模型 Higgs 玻色子主要衰变通道的分支比
+（LHC HXSWG 推荐值\cite{pdg2024review}）用水平柱状图展示：\pkgtest{pgfplots (xbar)}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm, height=6.5cm,
+    xbar,
+    bar width=14pt,
+    xlabel={分支比 (\%)},
+    title={\sffamily\bfseries Higgs 的衰变分支比 ($m_H=\qty{125.25}{GeV}$)},
+    xmin=0, xmax=68,
+    ytick=data,
+    % NOTE: pgfplots 不支持数学模式作 symbolic coords（展开不一致），
+    %   纯文本键 + yticklabels 是标准规避方案
+    symbolic y coords={gamgam,ZZ,tautau,gg,WW,bb},
+    yticklabels={%
+      $\gamma\gamma$,
+      $ZZ^*$,
+      $\tau\bar{\tau}$,
+      $gg$,
+      $WW^*$,
+      $b\bar{b}$},
+    nodes near coords,
+    nodes near coords style={font=\small, anchor=west},
+    every axis plot/.append style={fill=ch6color!70, draw=ch6color!90!black},
+    grid=major, grid style={dashed, gray!15},
+    enlarge y limits=0.15,
+  ]
+  \addplot coordinates {
+    (0.228,gamgam)
+    (2.62,ZZ)
+    (6.27,tautau)
+    (8.19,gg)
+    (21.6,WW)
+    (57.5,bb)
+  };
+  \end{axis}
+\end{tikzpicture}
+\caption{Higgs 玻色子主要衰变通道分支比（$b\bar{b}$ 主导，$\gamma\gamma$ 发现通道）}
+\label{fig:higgs-br}
+\end{figure}

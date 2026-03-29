@@ -1,0 +1,23 @@
+## Build artifacts
+build/
+output/
+
+## LaTeX temporaries (safety net if auxdir is not used)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.synctex(busy)
+
+## OS files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,53 @@
+% ================================================================
+%  packages.tex — 数学 · 物理 · 图形 · 表格 · Lua 宏包导入
+% ================================================================
+
+% ── 数学（mathtools 须在 unicode-math 前加载）────
+\usepackage{mathtools}
+\usepackage[warnings-off={mathtools-overbracket}]{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage[protrusion=true, expansion=true]{microtype}
+\numberwithin{equation}{chapter}
+\allowdisplaybreaks[3]
+
+% ── 物理与数学扩展 ────────────────────────────────
+\usepackage{cancel}
+\usepackage{slashed}
+\usepackage{simplewick}
+\usepackage{physics2}
+\usephysicsmodule{ab}
+\usepackage{derivative}
+
+% ── 图形 ──────────────────────────────────────────
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta, positioning, calc, shadows,
+  decorations.pathmorphing, decorations.markings
+}
+\usepackage[compat=1.1.0]{tikz-feynman}
+\usepackage{tikz-cd}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{polar}
+\usepgfplotslibrary{fillbetween}
+
+% ── 数值与单位 ────────────────────────────────────
+\usepackage{siunitx}
+\sisetup{
+  separate-uncertainty = true,
+  range-phrase = {\text{\ensuremath{\sim}}},
+}
+
+% ── 现代表格 ──────────────────────────────────────
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs, siunitx}
+
+% ── 增强矩阵 ──────────────────────────────────────
+\usepackage{nicematrix}
+
+% ── 其它工具 ──────────────────────────────────────
+\usepackage{witharrows}
+\usepackage{luacolor}
+\usepackage{lua-ul}
+\usepackage{hologo}
+\usepackage{luacode}

@@ -1,0 +1,226 @@
+% ch04-feynman.tex — 第4章 Feynman 图与散射振幅
+\setchaptercolor{ch4color}
+\chapter{Feynman 图与散射振幅}
+\label{chap:feynman}
+
+\texttt{tikz-feynman} 通过 Lua 引擎调用 spring-electrical 图布局算法自动
+排列顶点与传播子，是本测试最核心的 \hologo{LuaTeX} 压力点\cite{ellis2022sm}。
+\pkgtest{tikz-feynman}
+
+\section{QED 基本顶点}
+\label{sec:qed}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.45\textwidth}
+  \centering
+  \feynmandiagram [horizontal=a to b] {
+    i1 [particle=$e^{-}$] -- [fermion] a -- [fermion] i2 [particle=$e^{-}$],
+    a -- [photon, edge label'=$\gamma$] b,
+  };
+  \caption{QED 顶点}
+  \label{fig:qed-vertex}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.45\textwidth}
+  \centering
+  \feynmandiagram [horizontal=a to b] {
+    i1 [particle=$e^{-}$] -- [fermion] a
+      -- [fermion, half left, edge label=$e^{-}$] b
+      -- [fermion, half left] a,
+    b -- [photon] f1 [particle=$\gamma$],
+    i1 -- [draw=none] f1,
+  };
+  \caption{电子自能（单圈）}
+  \label{fig:self-energy}
+\end{subfigure}
+\caption{QED Feynman 图：树图顶点与单圈自能}
+\label{fig:qed}
+\end{figure}\pkgtest{subcaption}
+
+\section{QCD 顶点}
+\label{sec:qcd}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.45\textwidth}
+  \centering
+  \feynmandiagram [horizontal=a to b] {
+    i1 [particle=$q$] -- [fermion] a -- [fermion] i2 [particle=$q$],
+    a -- [gluon, edge label'=$g$] b,
+  };
+  \caption{夸克--胶子顶点}
+  \label{fig:qcd-qqg}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.45\textwidth}
+  \centering
+  \feynmandiagram [blob] {
+    a -- [gluon] v [blob],
+    b -- [gluon] v,
+    c -- [gluon] v,
+  };
+  \caption{三胶子顶点}
+  \label{fig:qcd-ggg}
+\end{subfigure}
+\caption{QCD Feynman 图：非 Abel 规范场的自耦合}
+\label{fig:qcd}
+\end{figure}
+
+\section{胶子融合产生 Higgs}
+\label{sec:ggh}
+
+胶子融合过程 $gg \to H$ 是 LHC 上 Higgs 玻色子的主要产生机制%
+\cite{atlas2012higgs}：
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{feynman}
+    \vertex (i1) {$g$};
+    \vertex [below=2.5cm of i1] (i2) {$g$};
+    \vertex [right=1.8cm of i1] (a);
+    \vertex [right=1.8cm of i2] (b);
+    \vertex [right=1.2cm of a, yshift=-1.25cm] (c);
+    \vertex [right=2cm of c] (f) {$H$};
+
+    \diagram* {
+      (i1) -- [gluon] (a),
+      (i2) -- [gluon] (b),
+      (a)  -- [fermion, edge label=$t$] (b)
+           -- [fermion] (c)
+           -- [fermion] (a),
+      (c)  -- [scalar] (f),
+    };
+  \end{feynman}
+\end{tikzpicture}
+\caption{胶子融合产生 Higgs 玻色子（top quark 三角圈）}
+\label{fig:ggh}
+\end{figure}
+
+\section{Penguin 图}
+\label{sec:penguin}
+
+$b \to s\gamma$ 企鹅图——味改变中性流 (FCNC) 过程的典型代表：
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{feynman}
+    \vertex (b) {$b$};
+    \vertex [right=1.5cm of b] (v1);
+    \vertex [right=1.5cm of v1] (v2);
+    \vertex [right=1.5cm of v2] (s) {$s$};
+    \vertex [above=1.5cm of v1, xshift=0.75cm] (top);
+    \vertex [below=1.8cm of v2, xshift=-0.75cm] (gamma) {$\gamma$};
+
+    \diagram* {
+      (b) -- [fermion] (v1)
+          -- [fermion, quarter left, edge label=$t$] (top)
+          -- [fermion, quarter left] (v2)
+          -- [fermion] (s),
+      (v1) -- [boson, edge label'=$W$] (v2),
+      (top) -- [photon] (gamma),
+    };
+  \end{feynman}
+\end{tikzpicture}
+\caption{$b \to s\gamma$ 企鹅图（电磁 penguin）}
+\label{fig:penguin}
+\end{figure}
+
+\section{Box 图：\texorpdfstring{$B^0$--$\bar{B}^0$}{B⁰-B̄⁰} 混合}
+\label{sec:box}
+
+$B^0$--$\bar{B}^0$ 振荡由双 $W$ 交换的 box 图主导——四点拓扑布局压力测试：
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{feynman}
+    \vertex (d) {$d$};
+    \vertex [below=2.5cm of d] (bbar) {$\bar{b}$};
+    \vertex [right=1.5cm of d] (v1);
+    \vertex [right=1.5cm of bbar] (v3);
+    \vertex [right=2cm of v1] (v2);
+    \vertex [right=2cm of v3] (v4);
+    \vertex [right=1.5cm of v2] (b) {$b$};
+    \vertex [right=1.5cm of v4] (dbar) {$\bar{d}$};
+
+    \diagram* {
+      (d) -- [fermion] (v1)
+          -- [fermion, edge label=$t$] (v2)
+          -- [fermion] (b),
+      (bbar) -- [anti fermion] (v3)
+             -- [anti fermion, edge label'=$t$] (v4)
+             -- [anti fermion] (dbar),
+      (v1) -- [boson, edge label'=$W$] (v3),
+      (v2) -- [boson, edge label=$W$] (v4),
+    };
+  \end{feynman}
+\end{tikzpicture}
+\caption{$B^0$--$\bar{B}^0$ 混合 box 图（top 夸克主导，GIM 机制）}
+\label{fig:box}
+\end{figure}
+
+\section{Drell--Yan 过程}
+\label{sec:drell-yan}
+
+$q\bar{q} \to Z^*/\gamma^* \to \ell^+\ell^-$ 是强子对撞机上轻子对产生的
+基本过程，也是 LHC 亮度标定的标准烛光\cite{pdg2024review}。
+其领头阶 Feynman 图为 $s$ 道虚光子/$Z$ 玻色子传播：
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{feynman}
+    \vertex (q) {$q$};
+    \vertex [below=2.5cm of q] (qbar) {$\bar{q}$};
+    \vertex [right=2cm of q, yshift=-1.25cm] (v1);
+    \vertex [right=2cm of v1] (v2);
+    \vertex [above right=1.25cm and 2cm of v2] (lm) {$\ell^-$};
+    \vertex [below right=1.25cm and 2cm of v2] (lp) {$\ell^+$};
+
+    \diagram* {
+      (q) -- [fermion] (v1),
+      (qbar) -- [anti fermion] (v1),
+      (v1) -- [boson, edge label=$Z^*/\gamma^*$] (v2),
+      (v2) -- [fermion] (lm),
+      (v2) -- [anti fermion] (lp),
+    };
+  \end{feynman}
+\end{tikzpicture}
+\caption{Drell--Yan 过程 $q\bar{q}\to Z^*/\gamma^*\to\ell^+\ell^-$（$s$ 道）}
+\label{fig:drell-yan}
+\end{figure}
+
+\noindent Drell--Yan 截面在 $\sqrt{s}=M_Z$ 处达到峰值，即
+\cref{fig:z-lineshape} 所示的 $Z$ 共振线形。该过程的精确测量
+验证了电弱中性流预言，并为 parton 分布函数 (PDF) 的提取提供
+关键约束。
+
+\section{树图截面角分布}
+\label{sec:tree-xsec}
+
+$e^+e^-\to\mu^+\mu^-$ 树图级微分截面的角分布，是 Feynman 图计算的
+直接物理结果：\pkgtest{pgfplots (polar)}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{polaraxis}[
+    width=8cm,
+    title={\sffamily\bfseries $e^+e^-\!\to\!\mu^+\mu^-$ 角分布},
+    title style={yshift=0.2cm},
+    grid=major, grid style={dashed, gray!30},
+    xtick={0,30,...,330},
+    ytick={0.5, 1, 1.5, 2},
+    ymax=2.2,
+  ]
+  \addplot[ch4color, very thick, domain=0:360, samples=361, smooth]
+    {1 + (cos(x))^2};
+  \addlegendentry{$1+\cos^2\theta$}
+  \end{polaraxis}
+\end{tikzpicture}
+\caption{$e^+e^-\!\to\!\mu^+\mu^-$ 微分截面角分布 $\propto(1+\cos^2\theta)$}
+\label{fig:polar-xsec}
+\end{figure}

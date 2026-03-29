@@ -1,0 +1,125 @@
+% ch01-symmetry.tex — 第1章 规范对称性与群结构
+\setchaptercolor{ch1color}
+\chapter{规范对称性与群结构}
+\label{chap:symmetry}
+
+标准模型的物理内容由其规范对称群决定。本章先阐明对称性框架，
+为后续拉格朗日量的构造奠定基础。\pkgtest{tcolorbox}
+
+\begin{theorem}{标准模型规范群}{sm-group}
+标准模型的规范对称群为
+\[
+  G_{\sm} = SU(3)_{C} \times SU(2)_{L} \times U(1)_{Y}
+\]
+通过 Higgs 机制，电弱对称性自发破缺为电磁对称性：
+\[
+  SU(2)_{L} \times U(1)_{Y} \xrightarrow{\langle\Phi\rangle \neq 0} U(1)_{\text{em}}
+\]
+\end{theorem}
+
+\section{对称性破缺链}
+\label{sec:ewsb-chain}
+
+对称性破缺的全景以交换图表示：\pkgtest{tikz-cd}
+
+\begin{center}
+\begin{tikzcd}[column sep=large, row sep=large]
+  SU(3)_C \times SU(2)_L \times U(1)_Y
+    \arrow[r, "\text{EWSB}"]
+    \arrow[d, "\text{GSM}" description]
+  & SU(3)_C \times U(1)_{\text{em}}
+    \arrow[d, "\text{QCD}+\text{QED}"] \\
+  \text{标准模型}
+    \arrow[r, dashed, "\text{GUT?}"]
+  & SU(5) \text{ 或 } SO(10)
+\end{tikzcd}
+\end{center}
+
+\begin{remark}{关于大统一理论}{gut}
+上方交换图的虚线箭头表示猜想中的大统一理论 (GUT)。
+\Cref{fig:running} 中三条耦合常数曲线在
+$\sim\!\num{1e16}\,\unit{GeV}$ 处近似交汇，暗示了统一的可能性。
+超对称模型 (MSSM) 可以更精确地实现这一汇聚\cite{weinberg1995qft}。
+\end{remark}
+
+\section{de Rham 复形与 Bianchi 恒等式}
+\label{sec:derham}
+
+规范场的 Bianchi 恒等式可纳入 de Rham 复形的微分几何框架：\pkgtest{tikz-cd}
+\begin{center}
+\begin{tikzcd}[column sep=1.8em]
+  0 \arrow[r]
+  & \Omega^{0}(M) \arrow[r, "d"]
+  & \Omega^{1}(M) \arrow[r, "d"]
+  & \Omega^{2}(M) \arrow[r, "d"]
+  & \Omega^{3}(M) \arrow[r, "d"]
+  & \Omega^{4}(M) \arrow[r]
+  & 0
+\end{tikzcd}
+\end{center}
+$d \circ d = 0$ 给出 Bianchi 恒等式 $dF=0$；de Rham 上同调群
+$H^{k}_{\text{dR}}(M)=\ker d_{k}/\operatorname{im}d_{k-1}$
+刻画时空流形的拓扑不变量。
+
+\section{Noether 定理与守恒流}
+\label{sec:noether}
+
+连续对称性与守恒量之间存在深刻的一一对应，这是现代理论物理的基石：
+
+\begin{definition}{Noether 定理}{noether}
+若作用量 $S[\phi]$ 在连续变换 $\phi\to\phi+\delta\phi$ 下不变，
+则存在守恒流 $j^\mu$ 满足
+\[
+  \partial_\mu j^\mu = 0
+\]
+对应的守恒荷为
+\[
+  Q = \int \mathrm{d}^3 x\, j^0(x), \qquad \frac{\mathrm{d} Q}{\mathrm{d} t} = 0
+\]
+\end{definition}
+
+标准模型中各对称性与守恒量的对应关系：
+
+\begin{table}[htbp]
+\centering
+\caption{Noether 定理：对称性--守恒量对应}
+\label{tab:noether}
+\begin{tblr}{
+  colspec = {X[l,m] X[c,m] X[c,m]},
+  row{1} = {bg=ch1color!80!black, fg=white, font=\sffamily\bfseries},
+  row{even[2]} = {bg=ch1color!5},
+  hlines = {0.4pt, gray!40},
+}
+  对称性 & 守恒量 & 生成元 \\
+  $U(1)_Y$ 规范对称性 & 弱超荷 & $Y$ \\
+  $SU(2)_L$ 规范对称性 & 弱同位旋 & $T^a\;(a=1,2,3)$ \\
+  $SU(3)_C$ 规范对称性 & 色荷 & $T^A\;(A=1,\ldots,8)$ \\
+  时空平移不变性 & 能量--动量 & $P^\mu$ \\
+  Lorentz 不变性 & 角动量 & $M^{\mu\nu}$ \\
+\end{tblr}
+\end{table}
+
+\section{反常消除与标准模型自洽性}
+\label{sec:anomaly}
+
+规范理论的量子自洽性要求三角图反常恰好消除：
+
+\begin{theorem}{ABJ 反常消除条件}{anomaly-cancel}
+标准模型的规范对称性在量子层面无反常，当且仅当每代费米子的
+超荷满足
+\[
+  \sum_{\text{left}} Y_f^3 - \sum_{\text{right}} Y_f^3 = 0
+\]
+以及混合引力反常消除条件 $\sum_{\text{left}} Y_f - \sum_{\text{right}} Y_f = 0$。
+\end{theorem}
+
+对第一代费米子，左旋减右旋的超荷立方之和为
+\[
+  \underbrace{6\times\ab(\frac{1}{6})^{3}}_{Q_L}
+  + \underbrace{2\times\ab(-\frac{1}{2})^{3}}_{L_L}
+  - \underbrace{3\times\ab(\frac{2}{3})^{3}}_{u_R}
+  - \underbrace{3\times\ab(-\frac{1}{3})^{3}}_{d_R}
+  - \underbrace{(-1)^{3}}_{e_R}
+  = \frac{1}{36} - \frac{1}{4} - \frac{8}{9} + \frac{1}{9} + 1 = 0
+\]
+这个精细的数值取消（三代均成立）保证了标准模型规范场论的可重整化性。

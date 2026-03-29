@@ -1,0 +1,224 @@
+% ch02-lagrangian.tex — 第2章 标准模型拉格朗日量
+\setchaptercolor{ch2color}
+\chapter{标准模型拉格朗日量}
+\label{chap:lagrangian}
+
+在\cref{chap:symmetry} 确立的对称性框架下，标准模型%
+\cite{weinberg1995qft,pdg2024review}的拉格朗日量可分解为四大组分。
+
+\begin{definition}{标准模型拉格朗日量}{sm-lagrangian}
+完整的标准模型拉格朗日量为
+\[
+  \Lagr_{\sm} = \Lagr_{\text{gauge}} + \Lagr_{\text{fermion}}
+              + \Lagr_{\text{Higgs}} + \Lagr_{\text{Yukawa}}
+\]
+\end{definition}
+
+\section{规范场动力学}
+\label{sec:gauge}
+
+三种规范场的动力学项\cite{thooft1971renormalization}：\pkgtest{physics2}
+\begin{align}
+  \Lagr_{\text{gauge}}
+  &= -\frac{1}{4} B_{\mu\nu}B^{\mu\nu}
+     -\frac{1}{4} W^{a}_{\mu\nu}W^{a\mu\nu}
+     -\frac{1}{4} G^{A}_{\mu\nu}G^{A\mu\nu}
+  \label{eq:gauge}
+\end{align}
+其中场强张量定义为
+\begin{align}
+  B_{\mu\nu}   &= \partial_{\mu}B_{\nu} - \partial_{\nu}B_{\mu},
+  \label{eq:Bmunu}\\
+  W^{a}_{\mu\nu} &= \partial_{\mu}W^{a}_{\nu} - \partial_{\nu}W^{a}_{\mu}
+                    + g_{2}\,\epsilon^{abc}\,W^{b}_{\mu}\,W^{c}_{\nu},
+  \label{eq:Wmunu}\\
+  G^{A}_{\mu\nu} &= \partial_{\mu}G^{A}_{\nu} - \partial_{\nu}G^{A}_{\mu}
+                    + g_{s}\,f^{ABC}\,G^{B}_{\mu}\,G^{C}_{\nu}.
+  \label{eq:Gmunu}
+\end{align}
+
+\section{费米子动力学与规范耦合}
+\label{sec:fermion}
+
+左手费米子为 $SU(2)_{L}$ 双重态，右手费米子为单态：
+\begin{equation}\label{eq:fermion}
+  \Lagr_{\text{fermion}}
+  = \sum_{f}\, \psibar_{f}\, i\gamma^{\mu}D_{\mu}\, \psi_{f}
+\end{equation}
+协变导数：
+\begin{equation}\label{eq:covariant}
+  D_{\mu} = \partial_{\mu}
+            + ig_{1}\,Y\,B_{\mu}
+            + ig_{2}\frac{\sigma^{a}}{2}W^{a}_{\mu}
+            + ig_{s}\frac{\lambda^{A}}{2}G^{A}_{\mu}
+\end{equation}
+其中 $Y$ 为弱超荷，$\sigma^{a}$ 为 Pauli 矩阵，$\lambda^{A}$ 为
+Gell-Mann 矩阵。
+
+\section{Higgs 场与自发对称破缺}
+\label{sec:higgs}
+
+Higgs 双重态的拉格朗日量\cite{higgs1964broken}：
+\begin{equation}\label{eq:higgs}
+  \Lagr_{\text{Higgs}}
+  = \ab(D_{\mu}\Phi)^{\dagger}\ab(D^{\mu}\Phi)
+    - V(\Phi)
+\end{equation}
+Mexican-hat 势能：
+\begin{equation}\label{eq:potential}
+  V(\Phi) = -\mu^{2}\,\Phi^{\dagger}\Phi
+            + \lambda\,\ab(\Phi^{\dagger}\Phi)^{2},
+  \qquad \mu^{2}>0,\;\lambda>0
+\end{equation}
+自发对称破缺后真空期望值
+$\langle\Phi\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}0\\ v\end{pmatrix}$，
+其中 $v = \mu/\sqrt{\lambda} \approx \qty{246}{GeV}$。
+
+% ── Mexican-hat 3D 势能图（从旧§9.1迁入）──────────
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=11cm, height=9cm,
+    view={-40}{25},
+    colormap/viridis,
+    xlabel=$\operatorname{Re}\phi$,
+    ylabel=$\operatorname{Im}\phi$,
+    zlabel=$V(\phi)$,
+    title={\sffamily\bfseries Higgs 势能 Mexican Hat},
+    zmin=-1.5,
+  ]
+  \addplot3[
+    surf, shader=faceted interp, opacity=0.85,
+    samples=45, domain=-2:2, y domain=-2:2,
+  ] {-1*(x^2+y^2) + 0.5*(x^2+y^2)^2};
+  \end{axis}
+\end{tikzpicture}
+\caption{Higgs 势能 $V(\phi) = -\mu^2|\phi|^2 + \lambda|\phi|^4$ 的 3D 可视化}
+\label{fig:mexican-hat}
+\end{figure}\pkgtest{pgfplots (3D)}
+
+\section{Yukawa 耦合}
+\label{sec:yukawa}
+
+费米子质量通过 Yukawa 耦合获得：
+\begin{equation}\label{eq:yukawa}
+  \Lagr_{\text{Yukawa}}
+  = -y_{e}\,\bar{L}\,\Phi\,e_{R}
+    -y_{d}\,\bar{Q}\,\Phi\,d_{R}
+    -y_{u}\,\bar{Q}\,\tilde{\Phi}\,u_{R}
+    + \text{h.c.}
+\end{equation}
+其中 $\tilde{\Phi} = i\sigma^{2}\Phi^{*}$ 为共轭 Higgs 双重态，
+$y_{f}$ 为 Yukawa 耦合常数（$3\times3$ 矩阵），产生 CKM 混合。
+
+\section{CKM 混合矩阵}
+\label{sec:ckm}
+
+Cabibbo--Kobayashi--Maskawa 矩阵描述夸克弱本征态与质量本征态的
+么正混合\cite{pdg2024review}：\pkgtest{nicematrix}
+\begin{equation}\label{eq:ckm}
+  V_{\text{CKM}} =
+  \begin{pNiceMatrix}[first-row, first-col,
+    code-for-first-row = \scriptstyle,
+    code-for-first-col = \scriptstyle,
+    columns-width = 3.5em]
+      & d & s & b \\
+    u & V_{ud} & V_{us} & V_{ub} \\
+    c & V_{cd} & V_{cs} & V_{cb} \\
+    t & V_{td} & V_{ts} & V_{tb}
+  \end{pNiceMatrix}
+  \approx
+  \begin{pNiceMatrix}
+    0.974 & 0.225 & 0.004 \\
+    0.225 & 0.973 & 0.041 \\
+    0.009 & 0.040 & 0.999
+  \end{pNiceMatrix}
+\end{equation}
+Wolfenstein 参数化（$\lambda\approx 0.225$, $A\approx 0.826$）精确至
+$\symcal{O}(\lambda^3)$：
+\begin{equation}\label{eq:wolfenstein}
+  V_{\text{CKM}} \simeq
+  \begin{pNiceMatrix}
+    1-\frac{\lambda^2}{2} & \lambda & A\lambda^3(\rho-i\eta) \\[4pt]
+    -\lambda & 1-\frac{\lambda^2}{2} & A\lambda^2 \\[4pt]
+    A\lambda^3(1\!-\!\rho\!-\!i\eta) & -A\lambda^2 & 1
+  \end{pNiceMatrix}
+  + \symcal{O}(\lambda^4)
+\end{equation}
+其中复数参数 $\rho+i\eta$ 是 CP 破坏的唯一来源。
+
+\section{PMNS 中微子混合矩阵}
+\label{sec:pmns}
+
+类比 CKM 矩阵（\cref{sec:ckm}），中微子味本征态 $(\nu_e, \nu_\mu, \nu_\tau)$
+与质量本征态 $(\nu_1, \nu_2, \nu_3)$ 之间的么正混合由
+Pontecorvo--Maki--Nakagawa--Sakata 矩阵描述\cite{pdg2024review}：\pkgtest{nicematrix}
+\begin{equation}\label{eq:pmns}
+  U_{\text{PMNS}} =
+  \begin{pNiceMatrix}[first-row, first-col,
+    code-for-first-row = \scriptstyle,
+    code-for-first-col = \scriptstyle,
+    columns-width = 5.5em]
+      & \nu_1 & \nu_2 & \nu_3 \\
+    \nu_e   & c_{12}c_{13} & s_{12}c_{13} & s_{13}e^{-i\delta} \\
+    \nu_\mu & -s_{12}c_{23}-c_{12}s_{23}s_{13}e^{i\delta}
+            & c_{12}c_{23}-s_{12}s_{23}s_{13}e^{i\delta}
+            & s_{23}c_{13} \\
+    \nu_\tau & s_{12}s_{23}-c_{12}c_{23}s_{13}e^{i\delta}
+            & -c_{12}s_{23}-s_{12}c_{23}s_{13}e^{i\delta}
+            & c_{23}c_{13}
+  \end{pNiceMatrix}
+\end{equation}
+其中 $c_{ij}=\cos\theta_{ij}$，$s_{ij}=\sin\theta_{ij}$（$i<j$），$\delta$
+为 Dirac CP 破坏相位。实验最佳拟合值（NuFIT 6.0, 2024；正序）：
+\begin{equation}\label{eq:pmns-params}
+  \theta_{12} = 33.41^\circ,\quad
+  \theta_{23} = 49.1^\circ,\quad
+  \theta_{13} = 8.54^\circ,\quad
+  \delta_{\mathrm{CP}} = 197^\circ
+\end{equation}
+中微子振荡实验精确测定了质量平方差：
+\begin{equation}\label{eq:nu-mass}
+  \Delta m_{21}^2 \approx \qty{7.41e-5}{eV^2},\qquad
+  |\Delta m_{31}^2| \approx \qty{2.507e-3}{eV^2}
+\end{equation}
+
+\begin{remark}{中微子混合 vs 夸克混合}{pmns-vs-ckm}
+PMNS 矩阵的三个混合角均较大（$\theta_{12}\approx 33^\circ$，
+$\theta_{23}\approx 49^\circ$），而 CKM 矩阵中仅 Cabibbo 角
+$\theta_C\approx 13^\circ$ 可观，其余两个角极小。
+这种鲜明反差暗示夸克与轻子的质量生成机制可能存在本质不同，
+例如跷跷板机制 (seesaw mechanism) 可以自然解释中微子的大混合角。
+\end{remark}
+
+\section{mathtools 特色环境}
+\label{sec:mathtools}
+
+电弱相变中 Higgs 有效势在不同温度区间的行为——\texttt{dcases}
+环境测试：\pkgtest{mathtools}
+\begin{equation}\label{eq:higgs-thermal}
+  V_{\text{eff}}(\phi, T) =
+  \begin{dcases}
+    -\mu^{2}\ab|\phi|^{2} + \lambda\ab|\phi|^{4}
+      & T \ll T_{c}\;\text{（破缺相）} \\[3pt]
+    \tfrac{1}{2}m^{2}(T)\,\ab|\phi|^{2} + \lambda\ab|\phi|^{4}
+      & T \geq T_{c}\;\text{（对称相）}
+  \end{dcases}
+\end{equation}
+其中有效热质量 $m^{2}(T)=-\mu^{2}+cT^{2}$（$c$ 综合了规范耦合等热修正），
+临界温度 $T_{c}=\mu/\sqrt{c}$ 处发生电弱对称性恢复。
+
+\texttt{multlined} 环境适用于在对齐公式内拆分过长的子表达式：
+\begin{equation}\label{eq:ew-lagrangian}
+  \Lagr_{\text{EW}} =
+    \begin{multlined}[t]
+      -\tfrac{1}{4}W^{a}_{\mu\nu}W^{a\mu\nu}
+      - \tfrac{1}{4}B_{\mu\nu}B^{\mu\nu}
+      + \ab(D_{\mu}\Phi)^{\dagger}\ab(D^{\mu}\Phi) \\
+      + \mu^{2}\Phi^{\dagger}\Phi
+      - \lambda\ab(\Phi^{\dagger}\Phi)^{2}
+      + \psibar\,i\slashed{D}\,\psi
+      + \Lagr_{\text{Yukawa}}
+    \end{multlined}
+\end{equation}

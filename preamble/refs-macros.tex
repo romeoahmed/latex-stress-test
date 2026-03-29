@@ -1,0 +1,58 @@
+% ================================================================
+%  refs-macros.tex — 超链接 · cleveref 中文化 · 参考文献 · 便捷命令
+% ================================================================
+
+% ── 超链接 ────────────────────────────────────────
+\usepackage[
+  colorlinks=true, linkcolor=teal, citecolor=purple, urlcolor=blue,
+  pdftitle={LuaTeX 量子场论压力测试基准},
+  pdfauthor={便携式排版系统实验室},
+  pdfsubject={Standard Model QFT Stress Test},
+]{hyperref}
+
+% ── 智能交叉引用 ──────────────────────────────────
+\usepackage[nameinlink]{cleveref}
+
+% cleveref 中文化
+\crefname{equation}{公式}{公式}
+\crefname{figure}{图}{图}
+\crefname{table}{表}{表}
+% chapter → "第X章"
+\crefformat{chapter}{第#2#1#3章}
+\Crefformat{chapter}{第#2#1#3章}
+% section → "第X节"
+\crefformat{section}{第#2#1#3节}
+\Crefformat{section}{第#2#1#3节}
+% subsection → "第X小节"
+\crefformat{subsection}{第#2#1#3小节}
+\Crefformat{subsection}{第#2#1#3小节}
+% theorem environments（tcolorbox 6.9.0 不提供原生 crefname 键，
+%   须手动引用内部计数器 tcb@cnt@<env>；辅助宏集中依赖点）
+\newcommand{\tcbcrefnames}[3]{%
+  \crefname{tcb@cnt@#1}{#2}{#3}%
+  \Crefname{tcb@cnt@#1}{#2}{#3}%
+}
+\tcbcrefnames{definition}{定义}{定义}
+\tcbcrefnames{theorem}{定理}{定理}
+\tcbcrefnames{remark}{注记}{注记}
+\Crefname{equation}{公式}{公式}
+\Crefname{figure}{图}{图}
+\Crefname{table}{表}{表}
+% multi-refs
+\crefmultiformat{chapter}{第#2#1#3章}{和第#2#1#3章}{、第#2#1#3章}{和第#2#1#3章}
+\crefmultiformat{section}{第#2#1#3节}{和第#2#1#3节}{、第#2#1#3节}{和第#2#1#3节}
+\crefmultiformat{subsection}{第#2#1#3小节}{和第#2#1#3小节}{、第#2#1#3小节}{和第#2#1#3小节}
+% conjunctions（cleveref 内部以 \def 定义，须同样用 \def 覆盖）
+\def\crefpairconjunction{和}
+\def\crefmiddleconjunction{、}
+\def\creflastconjunction{和}
+\def\crefrangeconjunction{~至~}
+
+% ── 参考文献 ──────────────────────────────────────
+\usepackage[backend=biber, style=gb7714-2015, backref=true]{biblatex}
+\addbibresource{reference.bib}
+
+% ── 便捷命令 ──────────────────────────────────────
+\newcommand{\Lagr}{\mathcal{L}}
+\newcommand{\psibar}{\bar{\psi}}
+\newcommand{\sm}{\mathrm{SM}}

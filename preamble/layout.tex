@@ -1,0 +1,87 @@
+% ================================================================
+%  layout.tex — 版面 · 色彩 · 页眉页脚 · 章节格式 · 浮动体
+% ================================================================
+
+% ── 页面与版式 ────────────────────────────────────
+\usepackage{geometry}
+\geometry{
+  inner      = 2.5cm,
+  outer      = 4cm,
+  top        = 2.5cm,
+  bottom     = 3cm,
+  marginparwidth = 2.8cm,
+  marginparsep   = 0.4cm,
+  headheight     = 15pt,
+}
+\setlength{\parskip}{0.4ex plus 0.2ex minus 0.1ex}
+
+% ── 色彩系统（9 章色 + 1 附录色）─────────────────
+\usepackage{xcolor}
+\definecolor{ch1color}{HTML}{1B3A5C}   % Navy     — 规范对称性
+\definecolor{ch2color}{HTML}{0D6B58}   % Teal     — 拉格朗日量
+\definecolor{ch3color}{HTML}{5B2C87}   % Purple   — 路径积分
+\definecolor{ch4color}{HTML}{8B1A1A}   % Crimson  — Feynman 图
+\definecolor{ch5color}{HTML}{CC6600}   % Amber    — 重整化
+\definecolor{ch6color}{HTML}{2D6B3F}   % Forest   — 粒子唯象
+\definecolor{ch7color}{HTML}{3D3DAA}   % Indigo   — Lua 引擎
+\definecolor{ch8color}{HTML}{505060}   % Slate    — 字体排版
+\definecolor{appcolor}{HTML}{1A6B6B}   % DarkTeal — 附录
+
+% 动态章色别名（各章开头 \setchaptercolor 切换）
+\colorlet{chcolor}{ch1color}
+\newcommand{\setchaptercolor}[1]{\colorlet{chcolor}{#1}}
+
+% ── 页眉页脚 ──────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE]{%
+  \sffamily\small\thepage\;%
+  {\color{chcolor}\vrule width 0.6pt height 10pt depth 2pt}\;%
+  \leftmark}
+\fancyhead[RO]{%
+  \sffamily\small\rightmark\;%
+  {\color{chcolor}\vrule width 0.6pt height 10pt depth 2pt}\;%
+  \thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\sffamily\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% ── 浮动体、子图、列表 ───────────────────────────
+\usepackage[font=small, labelfont=bf, labelsep=quad]{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{placeins}
+\AddToHook{cmd/chapter/before}{\FloatBarrier}
+\AddToHook{cmd/section/before}{\FloatBarrier}
+
+% ── 边注 ──────────────────────────────────────────
+\usepackage{marginnote}
+\renewcommand*{\marginfont}{\footnotesize\sffamily}
+\newcommand{\pkgtest}[1]{%
+  \marginnote{\raggedright\color{chcolor!70!black}\texttt{#1}}%
+}
+
+% ── 章节格式（ctexbook）──────────────────────────
+\ctexset{
+  chapter = {
+    format     = \huge\sffamily\bfseries\color{chcolor},
+    number     = \arabic{chapter},
+    name       = {第,章},
+    aftername  = \quad,
+    beforeskip = 20pt,
+    afterskip  = 30pt,
+    afterindent = true,
+  },
+  section = {
+    format    = \Large\sffamily\bfseries\color{chcolor!80!black},
+    aftername = \quad,
+  },
+  subsection = {
+    format    = \large\sffamily\bfseries\color{chcolor!60!black},
+    aftername = \quad,
+  },
+}

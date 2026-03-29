@@ -1,0 +1,43 @@
+% ================================================================
+%  theorems.tex — tcolorbox 定理环境（动态 chcolor 着色）
+% ================================================================
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{theorems, skins}
+
+\newtcbtheorem[number within=chapter]{definition}{定义}{%
+  enhanced, breakable,
+  colback   = chcolor!4!white,
+  colframe  = chcolor!80!black,
+  coltitle  = white,
+  fonttitle = \sffamily\bfseries,
+  separator sign = {\ ---},
+  left      = 3pt,
+  borderline west = {3pt}{0pt}{chcolor},
+  sharp corners = downhill,
+  boxrule   = 0.3pt,
+}{def}
+
+\newtcbtheorem[number within=chapter]{theorem}{定理}{%
+  enhanced, breakable,
+  colback    = chcolor!3!white,
+  colframe   = chcolor!70!black,
+  coltitle   = white,
+  fonttitle  = \sffamily\bfseries,
+  separator sign = {\ ---},
+  attach boxed title to top left = {yshift=-2mm, xshift=4mm},
+  boxed title style = {colback=chcolor!70!black},
+  boxrule    = 0.3pt,
+}{thm}
+
+\newtcbtheorem[number within=chapter]{remark}{注记}{%
+  enhanced, breakable,
+  colback   = yellow!5!white,
+  colframe  = chcolor!40!black,
+  coltitle  = chcolor!80!black,
+  fonttitle = \sffamily\bfseries,
+  separator sign = {\ ---},
+  borderline west = {2pt}{0pt}{chcolor!50, dashed},
+  boxrule   = 0pt,
+  frame hidden,
+}{rmk}

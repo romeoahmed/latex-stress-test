@@ -1,0 +1,118 @@
+% ================================================================
+%  LuaLaTeX 量子场论（标准模型）综合压力测试基准
+%  TeX Live 2026 · LuaLaTeX · Biber · ctexbook
+% ================================================================
+\documentclass[fontset=lxgw, UTF8, a4paper, zihao=-4, openany]{ctexbook}
+
+\input{preamble}
+
+% ================================================================
+\begin{document}
+
+% ── TikZ 自定义标题页 ────────────────────────────
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % 顶部多色渐变条
+  \foreach \i/\col in {%
+    0/ch1color, 1/ch2color, 2/ch3color, 3/ch4color,
+    4/ch5color, 5/ch6color, 6/ch7color, 7/ch8color, 8/appcolor}{
+    \fill[\col] ([xshift=\i/9*\paperwidth]current page.north west)
+      rectangle ([xshift=(\i+1)/9*\paperwidth, yshift=-8pt]current page.north west);
+  }
+  % 底部细线
+  \fill[ch1color!60!black]
+    (current page.south west) rectangle
+    ([yshift=4pt]current page.south east);
+
+  % 左侧装饰 Feynman 图简笔
+  \begin{scope}[shift={($(current page.west)+(1.8cm,0)$)},
+                gray!25, line width=0.6pt]
+    \draw[decorate, decoration={snake, amplitude=1.2pt, segment length=5pt}]
+      (0,2) -- (0,-2);
+    \draw (0,2) -- ++(140:1.5) (0,2) -- ++(40:1.5);
+    \draw (0,-2) -- ++(220:1.5) (0,-2) -- ++(320:1.5);
+    \filldraw (0,2) circle (2pt) (0,-2) circle (2pt);
+  \end{scope}
+
+  % 右侧装饰规范群公式
+  \node[gray!20, rotate=90, font=\fontsize{11}{13}\selectfont\itshape]
+    at ($(current page.east)+(-1.2cm,0)$)
+    {$SU(3)_C \times SU(2)_L \times U(1)_Y$};
+
+  % 标题
+  \node[anchor=center, text width=14cm, align=center]
+    at ($(current page.center)+(0, 2cm)$)
+    {%
+      \fontsize{38}{46}\selectfont\sffamily\bfseries\color{ch1color!90!black}
+      \texorpdfstring{\hologo{LuaTeX}}{LuaTeX}\\[6pt]
+      量子场论压力测试基准\\[20pt]
+      \fontsize{16}{20}\selectfont\color{ch2color!80!black}
+      标准模型全景\enspace·\enspace \hologo{TeX} Live 2026%
+    };
+
+  % 分隔线
+  \draw[ch5color, line width=1pt]
+    ($(current page.center)+(-5cm, -0.5cm)$) --
+    ($(current page.center)+(5cm, -0.5cm)$);
+
+  % 作者 / 日期 / build
+  \node[anchor=center, font=\Large\sffamily, text=ch8color]
+    at ($(current page.center)+(0, -2cm)$)
+    {便携式排版系统实验室};
+  \node[anchor=center, font=\large\sffamily, text=ch8color!70]
+    at ($(current page.center)+(0, -3cm)$)
+    {\today\quad \textbf{Build}: \texttt{\fmtversion}};
+\end{tikzpicture}
+\end{titlepage}
+
+% ── 摘要 ──────────────────────────────────────────
+\begin{tcolorbox}[
+  colback=ch2color!5, colframe=ch2color!75!black,
+  title=\textbf{摘要}, fonttitle=\sffamily\bfseries,
+  drop shadow, enhanced
+]
+本文档以粒子物理学\textbf{标准模型}为唯一叙事主线，系统性地压力测试
+\hologo{LuaTeX} (TeX Live 2026) 环境的各项能力：
+\begin{itemize}[nosep, leftmargin=1.5em]
+  \item \texttt{unicode-math} OpenType 数学排版
+  \item \texttt{mathtools} 扩展数学环境
+  \item \texttt{tikz-cd} 交换图与正合列
+  \item \texttt{nicematrix} 增强矩阵
+  \item \texttt{physics2} + \texttt{derivative} 物理记号
+  \item \texttt{tikz-feynman} Feynman 图自动布局（Lua 引擎核心）
+  \item \texttt{simplewick} Wick 缩并
+  \item \texttt{witharrows} 逐步推演
+  \item \texttt{cancel} + \texttt{slashed} 删除线与 Feynman slash 记号
+  \item \texttt{pgfplots} 高精度绘图（含极坐标、3D 曲面与柱状图）
+  \item \texttt{tabularray} + \texttt{siunitx} 现代表格
+  \item \texttt{tcolorbox} 定理环境
+  \item \texttt{lua-ul} 节点级文本装饰
+  \item \texttt{hologo} \hologo{TeX} 引擎标志
+  \item \texttt{microtype} 微排版优化
+  \item \texttt{marginnote} 结构化边注系统
+  \item Lua 脚本引擎原生接口（含 Eratosthenes 素数筛）
+  \item \texttt{biber} + \texttt{biblatex} 参考文献后端
+\end{itemize}
+\end{tcolorbox}
+
+\tableofcontents
+
+% ── 主体章节 ──────────────────────────────────────
+\input{chapters/ch01-symmetry}
+\input{chapters/ch02-lagrangian}
+\input{chapters/ch03-pathintegral}
+\input{chapters/ch04-feynman}
+\input{chapters/ch05-renorm}
+\input{chapters/ch06-pheno}
+\input{chapters/ch07-lua}
+\input{chapters/ch08-fonts}
+
+% ── 附录 ──────────────────────────────────────────
+\appendix
+\input{chapters/app-references}
+
+% ── 参考文献 ──────────────────────────────────────
+\printbibliography[heading=bibintoc, title={参考文献}]
+
+\end{document}

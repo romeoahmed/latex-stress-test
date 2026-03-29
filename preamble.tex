@@ -1,0 +1,9 @@
+% ================================================================
+%  preamble.tex — 导言区加载器
+%  按职责拆分为四个模块，严格按依赖顺序加载
+% ================================================================
+
+\input{preamble/layout}        % 版面 · 色彩 · 页眉页脚 · 章节格式
+\input{preamble/packages}      % 数学 · 物理 · 图形 · 表格 · Lua 宏包
+\input{preamble/theorems}      % tcolorbox 定理环境
+\input{preamble/refs-macros}   % hyperref · cleveref · 参考文献 · 便捷命令

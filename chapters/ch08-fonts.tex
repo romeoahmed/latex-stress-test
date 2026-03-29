@@ -1,0 +1,107 @@
+% ch08-fonts.tex — 第8章 字体与 OpenType 数学排版
+\setchaptercolor{ch8color}
+\chapter{字体与 OpenType 数学排版}
+\label{chap:fonts}
+
+本章验证 \texttt{unicode-math} 宏包与 OpenType 数学字体 Latin Modern Math
+的渲染质量。\hologo{LuaTeX} 可直接调用系统 OpenType 字体，彻底取代传统
+\texttt{pdfLaTeX} 的 Type1 字体方案。\pkgtest{unicode-math\\microtype}
+
+\section{Dirac 方程与行内数学}
+\label{sec:dirac}
+
+Dirac 方程是相对论量子力学的基石\cite{peskin1995qft}：
+\begin{equation}\label{eq:dirac}
+  \ab(i\gamma^{\mu}\partial_{\mu} - m)\psi(x) = 0
+\end{equation}
+其中 $\gamma^{\mu}$ 为 Dirac 伽马矩阵，满足 Clifford 代数
+$\{\gamma^{\mu},\gamma^{\nu}\} = 2g^{\mu\nu}\mathbf{1}_{4}$。
+行内混排测试：约化普朗克常数 $\hbar = h/(2\pi) \approx
+\num{1.054571817e-34}\,\unit{J.s}$，精细结构常数
+$\alpha = e^{2}/(4\pi\epsilon_{0}\hbar c) \approx 1/137.036$。
+
+\section{中文字族切换}
+\label{sec:cjk}
+
+\texttt{ctex} 宏包的 \texttt{fontset=lxgw} 配置提供四个字族切换命令，
+以下逐一测试 Regular 与 Bold 两个字重：
+
+{\songti 宋体 Regular——霞鹜新致宋 (LXGWNeoZhiSong)。}
+{\songti\bfseries 宋体 Bold——霞鹜新致宋屏幕阅读版 (LXGWNeoZhiSongScreen)。}
+{\heiti 黑体 Regular——霞鹜新晰黑 (LXGWNeoXiHei)。}
+{\heiti\bfseries 黑体 Bold——霞鹜新晰黑屏幕阅读版 (LXGWNeoXiHeiScreen)。}
+{\fangsong 仿宋 Regular——霞鹜朱雀仿宋 (LXGWZhuqueFangsong)。}
+{\fangsong\bfseries 仿宋 Bold——AutoFakeBold。}
+{\kaishu 楷书 Regular——霞鹜文楷 GB Lite (LXGWWenKaiGBLite)。}
+{\kaishu\bfseries 楷书 Bold——霞鹜甄楷 GB (LXGWZhenKaiGB)。}
+中、西文及数学 $\alpha\beta\gamma$ 混排：
+Maxwell 方程组的微分形式为
+$\partial_{\mu}F^{\mu\nu} = \mu_{0}\,J^{\nu}$。
+
+\section{Unicode 数学字母表}
+\label{sec:unicode-math}
+
+\texttt{unicode-math} 直接访问 Unicode 数学字母平面（U+1D400--U+1D7FF），
+无需加载 \texttt{amsfonts} 或 \texttt{amssymb}：
+\begin{center}
+\begin{tblr}{
+  colspec = {Q[l,m,wd=10em] X[c,m]},
+  row{1} = {bg=ch8color!80!black, fg=white, font=\sffamily\bfseries},
+  row{even[2]} = {bg=ch8color!5},
+  hlines = {0.4pt, gray!40},
+}
+  字母表命令 & 渲染效果 \\
+  \texttt{\textbackslash symbf} 粗体 & $\symbf{A}\symbf{B}\symbf{C}\;\symbf{x}\symbf{y}\symbf{z}\;\symbf{\alpha}\symbf{\beta}\symbf{\gamma}$ \\
+  \texttt{\textbackslash symbb} 黑板粗 & $\symbb{N}\,\symbb{Z}\,\symbb{Q}\,\symbb{R}\,\symbb{C}\,\symbb{H}\,\symbb{1}$ \\
+  \texttt{\textbackslash symcal} 花体 & $\symcal{A}\,\symcal{F}\,\symcal{H}\,\symcal{L}\,\symcal{M}\,\symcal{O}$ \\
+  \texttt{\textbackslash symfrak} Fraktur & $\symfrak{g}\;\symfrak{h}\;\symfrak{su}(3)\;\symfrak{so}(10)$ \\
+  \texttt{\textbackslash symsf} 无衬线 & $\symsf{A}\symsf{B}\symsf{C}\;\symsf{x}\symsf{y}\symsf{z}$ \\
+\end{tblr}
+\end{center}
+Lie 代数记号 $\symfrak{su}(3)\oplus\symfrak{su}(2)\oplus\symfrak{u}(1)$，
+Hilbert 空间 $\symcal{H}$，单位算子 $\symbb{1}$。
+
+\section{数学运算符间距与定界符测试}
+\label{sec:math-spacing}
+
+TeX 将数学符号分为七类，各类之间的间距规则不同。
+以下对比三种常见类型的间距表现：
+
+\begin{table}[htbp]
+\centering
+\caption{数学运算符类型与间距对比}
+\label{tab:math-spacing}
+\begin{tblr}{
+  colspec = {Q[l,m,wd=7em] X[l,m] X[c,m]},
+  row{1} = {bg=ch8color!80!black, fg=white, font=\sffamily\bfseries},
+  row{even[2]} = {bg=ch8color!5},
+  hlines = {0.4pt, gray!40},
+}
+  类型 & 示例 & 渲染效果 \\
+  关系符 (Rel)  & \texttt{a = b, a \textbackslash leq b} & $a = b,\quad a \leq b,\quad a \sim b$ \\
+  二元符 (Bin)  & \texttt{a + b, a \textbackslash times b} & $a + b,\quad a \times b,\quad a \otimes b$ \\
+  大运算符 (Op) & \texttt{\textbackslash sum, \textbackslash prod} & $\displaystyle\sum_{k=0}^{n},\quad \prod_{k=1}^{n},\quad \bigoplus_{i}$ \\
+\end{tblr}
+\end{table}
+
+自动定界符嵌套测试——全部六层定界符从外到内自动缩放：
+\begin{equation}\label{eq:delimiters}
+  \left(\left[\left\{\left\langle
+    \left\lfloor \left\lceil x \right\rceil \right\rfloor
+  \right\rangle\right\}\right]\right)
+  \quad=\quad
+  \left(\frac{\left[\frac{\left\{\frac{1}{1+x}\right\}}{2}\right]}{3}\right)
+\end{equation}
+
+\texttt{mathtools} 的 \texttt{\textbackslash prescript}
+命令实现同位素记法的预上下标——核物理与放射化学的标准记法：
+\pkgtest{mathtools}
+\begin{equation}\label{eq:prescript}
+  \prescript{1}{0}{n} + \prescript{235}{92}{\mathrm{U}} \to
+  \prescript{140}{54}{\mathrm{Xe}} +
+  \prescript{94}{38}{\mathrm{Sr}} +
+  2\,\prescript{1}{0}{n}
+\end{equation}
+此外：$\prescript{12}{6}{\mathrm{C}}$、
+$\prescript{56}{26}{\mathrm{Fe}}$、
+$\prescript{208}{82}{\mathrm{Pb}}$——核素合成中的关键元素。
